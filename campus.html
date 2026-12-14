@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>대학 제휴 프로모션</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="솜씨당컴퍼니에서 제안하고 운영한 대학 학생회 제휴 프로모션">
+<meta property="og:title" content="대학 제휴 프로모션">
+<meta property="og:description" content="솜씨당컴퍼니에서 제안하고 운영한 대학 학생회 제휴 프로모션">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=6f8e0054">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header>
+  <div class="wrap top">
+    <a class="name" href="index.html">서혜린</a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">프로젝트</a>
+      <a href="about.html">소개와 경력</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap case">
+  <figure class="media">
+    <div class="slider">
+      <div class="track" tabindex="0" role="region" aria-label="연세대학교 제휴 이벤트 카드뉴스 4장, 옆으로 넘겨 보기">
+        <img src="images/campus.jpg" width="900" height="1125" alt="1번째 장. 솜씨당 x 연세대 취미 전용관, 사랑한다 연세, 사랑한다 취미">
+        <img src="images/campus-2.jpg" width="472" height="590" alt="2번째 장. 솜씨당이 연세대학교 학생들의 문화생활을 응원한다는 소개와 앱 화면">
+        <img src="images/campus-3.jpg" width="472" height="590" alt="3번째 장. 가입자 전원 5천 원 쿠폰팩과 기프티콘 추첨, 연세대 전용 원데이 클래스 10% 추가 할인">
+        <img src="images/campus-4.jpg" width="472" height="590" alt="4번째 장. 연세대 주변, 성수, 강남의 원데이 클래스 큐레이션">
+      </div>
+      <button class="prev" type="button" aria-label="이전 장" hidden>‹</button><button class="next" type="button" aria-label="다음 장" hidden>›</button><span class="count" aria-live="polite" hidden></span>
+    </div>
+    <figcaption>제휴한 학교 중 한 곳인 연세대학교의 학생회 계정에 올라온 이벤트 카드뉴스입니다. 옆으로 넘겨 볼 수 있습니다.</figcaption>
+  </figure>
+  <div class="body">
+    <p class="meta">솜씨당컴퍼니 콘텐츠 마케팅 인턴, 2024년 6월 – 8월</p>
+    <h1>20대가 모인 대학에서 새 이용자 찾기</h1>
+    <p class="role">20대 이용자를 늘리기 위해 대학 학생회와의 제휴를 제안하고, 팀원들과 함께 운영한 프로모션입니다.</p>
+    <dl class="spec">
+      <dt>역할</dt><dd>제휴 아이디어 제안, 홍보 자료 기획, 학생회 소통, 혜택 조율</dd>
+      <dt>기여도</dt><dd>기획 40%, 운영 30%</dd>
+      <dt>사용 툴</dt><dd>Figma, Notion</dd>
+    </dl>
+    <ul class="figures">
+      <li><strong>약 200만 원</strong>주 평균 매출</li>
+      <li><strong>14개</strong>제휴한 대학</li>
+    </ul>
+    <dl>
+      <dt>문제</dt><dd>취미 클래스 플랫폼에 20대 이용자가 부족해, 새로운 이용자를 데려올 방법이 필요했습니다.</dd>
+      <dt>전략</dt><dd>20대가 모여 있는 대학에 직접 다가가기로 하고, 학생회와 제휴하는 아이디어를 냈습니다.</dd>
+      <dt>실행</dt><dd>방학 기간 동안 14개 대학 학생회와 제휴를 맺었습니다. 학생회와 소통하며 할인 혜택을 조율하고 홍보 자료를 기획했습니다.</dd>
+      <dt>성과</dt><dd>4주간 매주 약 200만 원의 매출이 발생했고, 20대 신규 이용자도 늘었습니다.</dd>
+    </dl>
+  </div>
+</article>
+<script>
+document.querySelectorAll('.slider').forEach(function(s){
+  var t=s.querySelector('.track'),p=s.querySelector('.prev'),n=s.querySelector('.next'),c=s.querySelector('.count'),m=t.children.length;
+  function step(){return t.children[1].offsetLeft-t.children[0].offsetLeft}
+  function now(){return Math.round(t.scrollLeft/step())}
+  function show(){var i=now(),x=(i+1)+' / '+m;p.disabled=i===0;n.disabled=i===m-1;p.hidden=n.hidden=c.hidden=false;if(c.textContent!==x)c.textContent=x}
+  function go(d){t.scrollTo({left:(now()+d)*step()})}
+  p.onclick=function(){go(-1)};n.onclick=function(){go(1)};
+  t.addEventListener('scroll',show,{passive:true});window.addEventListener('resize',show);show();
+});
+</script>
+<nav class="wrap pager" aria-label="프로젝트 이동">
+  <a href="somssi.html"><span>이전</span>세계 고양이의 날 매거진</a>
+  <a class="all" href="index.html">전체 보기</a>
+  <a class="next" href="tws-nike.html"><span>다음</span>TWS × 나이키 캠페인 기획안</a>
+</nav>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <a class="mail" href="mailto:shr4248@gmail.com">shr4248@gmail.com</a>
+    <p>
+      <a href="https://www.instagram.com/myliferecordsss/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://youtube.com/@ministone-717" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://seo-hyerin-space.notion.site/355b70cb968f4b2f8dc8183730bc1e6e" target="_blank" rel="noopener">노션</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

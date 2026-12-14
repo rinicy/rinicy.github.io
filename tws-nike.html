@@ -9,7 +9,7 @@
 <meta property="og:description" content="한강 플로깅을 주제로 한 가상 캠페인 기획안과 포스터">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=7cf08ee2">
+<link rel="stylesheet" href="style.css?v=6f8e0054">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -34,7 +34,12 @@
   <div class="body">
     <p class="meta">대학 연합 동아리 엥크레, 2025년 5월</p>
     <h1>한강 따라 뛰는 건 멋지지 않아?</h1>
-    <p class="role">TWS와 나이키를 연결한 가상 캠페인입니다. 기획과 포스터 디자인을 100% 맡았고 PowerPoint와 Photoshop을 사용했습니다.</p>
+    <p class="role">TWS와 나이키를 연결한 가상 캠페인입니다.</p>
+    <dl class="spec">
+      <dt>역할</dt><dd>캠페인 기획, 기획안 작성, 포스터 디자인</dd>
+      <dt>기여도</dt><dd>기획 100%, 디자인 100%</dd>
+      <dt>사용 툴</dt><dd>PowerPoint, Photoshop</dd>
+    </dl>
     <ul class="figures"><li><strong>1등</strong>동아리 내 기획안 수상</li></ul>
     <dl>
       <dt>문제</dt><dd>단순한 모델 기용을 넘어, 팬이 브랜드의 가치를 직접 체험할 오프라인 접점이 부족하다고 봤습니다.</dd>
@@ -46,16 +51,31 @@
 </article>
 <section class="wrap works">
   <h2>기획안</h2>
-  <div class="slides">
+  <div class="slider wide">
+    <div class="track" tabindex="0" role="region" aria-label="TWS × 나이키 기획안 6장, 옆으로 넘겨 보기">
     <img src="images/nike-1.jpg" width="1400" height="788" loading="lazy" alt="기획안 표지">
+    <img src="images/nike-2.jpg" width="1400" height="788" loading="lazy" alt="목차. 아티스트 정보, 브랜드 정보, 캠페인 기획 배경 및 기대 효과, 메인 콘텐츠">
     <img src="images/nike-3.jpg" width="1400" height="788" loading="lazy" alt="아티스트 정보와 선정 이유">
     <img src="images/nike-4.jpg" width="1400" height="788" loading="lazy" alt="브랜드 정보와 선정 이유">
     <img src="images/nike-5.jpg" width="1400" height="788" loading="lazy" alt="캠페인 기획 배경, 차별점과 기대 효과">
     <img src="images/nike-6.jpg" width="1400" height="788" loading="lazy" alt="이벤트 개요와 홍보 방안">
+    </div>
+    <button class="prev" type="button" aria-label="이전 장" hidden>‹</button><button class="next" type="button" aria-label="다음 장" hidden>›</button><span class="count" aria-live="polite" hidden></span>
   </div>
 </section>
+<script>
+document.querySelectorAll('.slider').forEach(function(s){
+  var t=s.querySelector('.track'),p=s.querySelector('.prev'),n=s.querySelector('.next'),c=s.querySelector('.count'),m=t.children.length;
+  function step(){return t.children[1].offsetLeft-t.children[0].offsetLeft}
+  function now(){return Math.round(t.scrollLeft/step())}
+  function show(){var i=now(),x=(i+1)+' / '+m;p.disabled=i===0;n.disabled=i===m-1;p.hidden=n.hidden=c.hidden=false;if(c.textContent!==x)c.textContent=x}
+  function go(d){t.scrollTo({left:(now()+d)*step()})}
+  p.onclick=function(){go(-1)};n.onclick=function(){go(1)};
+  t.addEventListener('scroll',show,{passive:true});window.addEventListener('resize',show);show();
+});
+</script>
 <nav class="wrap pager" aria-label="프로젝트 이동">
-  <a href="somssi.html"><span>이전</span>세계 고양이의 날 매거진과 대학 제휴</a>
+  <a href="campus.html"><span>이전</span>대학 제휴 프로모션</a>
   <a class="all" href="index.html">전체 보기</a>
   <a class="next" href="mynormal.html"><span>다음</span>마이노멀 저당 소스 광고</a>
 </nav>

@@ -9,7 +9,7 @@
 <meta property="og:description" content="마이노멀 저당 소스를 주제로 만든 숏폼과 카드뉴스">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=7cf08ee2">
+<link rel="stylesheet" href="style.css?v=6f8e0054">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -33,7 +33,12 @@
   <div class="body">
     <p class="meta">대학 수업 팀 프로젝트, 2025년</p>
     <h1>누구의 기준도 아닌 나만의 기준</h1>
-    <p class="role">마이노멀 저당 소스를 주제로 팀원들과 만든 가상 광고입니다. 저는 숏폼의 스토리보드, 촬영, 편집, 색보정과 AI 영상 제작을 맡았습니다.</p>
+    <p class="role">마이노멀 저당 소스를 주제로 팀원들과 만든 가상 광고입니다.</p>
+    <dl class="spec">
+      <dt>역할</dt><dd>숏폼 스토리보드, 촬영, 편집, 색보정, AI 영상 제작</dd>
+      <dt>기여도</dt><dd>숏폼 촬영 100%, 편집 70%</dd>
+      <dt>사용 툴</dt><dd>Premiere Pro, Nano Banana</dd>
+    </dl>
     <dl>
       <dt>문제</dt><dd>마이노멀은 알룰로스로 유명하지만, 소스 제품의 소구력은 경쟁사보다 낮다고 판단했습니다.</dd>
       <dt>타깃</dt><dd>지속 가능한 관리를 추구하는 2030 여성</dd>
@@ -45,15 +50,29 @@
 <section class="wrap works">
   <h2>카드뉴스</h2>
   <p class="note">하루 루틴을 따라가는 구성을 제안했고, 내용은 팀원들과 함께 기획했습니다. 디자인 제작은 다른 팀원이 맡았습니다.</p>
-  <div class="cardnews">
+  <div class="slider cardnews">
+    <div class="track" tabindex="0" role="region" aria-label="마이노멀 카드뉴스 6장, 옆으로 넘겨 보기">
     <img src="images/mynormal-1.jpg" width="900" height="1125" loading="lazy" alt="표지, 마이노멀 에디터의 하루 야무지게 낋여 왔어">
     <img src="images/mynormal-2.jpg" width="900" height="1125" loading="lazy" alt="아침 8시 루틴, 공복 러닝과 샐러드">
     <img src="images/mynormal-3.jpg" width="900" height="1125" loading="lazy" alt="오후 1시 루틴, 공원에서 먹는 도시락">
     <img src="images/mynormal-4.jpg" width="900" height="1125" loading="lazy" alt="밤 10시 루틴, 무드등 아래의 야식">
     <img src="images/mynormal-5.jpg" width="900" height="1125" loading="lazy" alt="마이노멀 저당 소스 3종 소개">
     <img src="images/mynormal-6.jpg" width="900" height="1125" loading="lazy" alt="제품 사진과 공식몰 안내">
+    </div>
+    <button class="prev" type="button" aria-label="이전 장" hidden>‹</button><button class="next" type="button" aria-label="다음 장" hidden>›</button><span class="count" aria-live="polite" hidden></span>
   </div>
 </section>
+<script>
+document.querySelectorAll('.slider').forEach(function(s){
+  var t=s.querySelector('.track'),p=s.querySelector('.prev'),n=s.querySelector('.next'),c=s.querySelector('.count'),m=t.children.length;
+  function step(){return t.children[1].offsetLeft-t.children[0].offsetLeft}
+  function now(){return Math.round(t.scrollLeft/step())}
+  function show(){var i=now(),x=(i+1)+' / '+m;p.disabled=i===0;n.disabled=i===m-1;p.hidden=n.hidden=c.hidden=false;if(c.textContent!==x)c.textContent=x}
+  function go(d){t.scrollTo({left:(now()+d)*step()})}
+  p.onclick=function(){go(-1)};n.onclick=function(){go(1)};
+  t.addEventListener('scroll',show,{passive:true});window.addEventListener('resize',show);show();
+});
+</script>
 <nav class="wrap pager" aria-label="프로젝트 이동">
   <a href="tws-nike.html"><span>이전</span>TWS × 나이키 캠페인 기획안</a>
   <a class="all" href="index.html">전체 보기</a>
