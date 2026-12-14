@@ -108,10 +108,14 @@ dt{font-weight:700}
 .career{padding-block:clamp(36px,5vw,64px) clamp(56px,7vw,96px)}
 .career h2{margin-top:clamp(36px,5vw,56px)}
 .career ol{margin-top:20px}
-.career li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 32px;padding-block:18px;border-top:1px solid var(--line)}
+.career ol>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 32px;padding-block:18px;border-top:1px solid var(--line)}
 .career time{color:var(--soft);font-variant-numeric:tabular-nums}
 .career h3{font-size:18px;font-weight:700}
 .career p{color:var(--soft);font-size:16px}
+.career ul{margin-top:8px;padding-left:1.1em;list-style:disc;font-size:16px}
+.career ul li{margin-top:4px}
+.career ul li::marker{color:var(--soft)}
+.career h2+.facts{margin-top:20px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:36px;border-top:1px solid var(--line)}
 .facts p{margin-top:8px}
 
@@ -134,7 +138,7 @@ footer p a{display:inline-flex;align-items:center;min-height:44px}
   .cards.wide,.two,.three,.slides{grid-template-columns:minmax(0,1fr)}
   .cards p{font-size:15px}
   .cardnews{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .career li{grid-template-columns:minmax(0,1fr)}
+  .career ol>li{grid-template-columns:minmax(0,1fr)}
   dl{grid-template-columns:3em minmax(0,1fr)}
   .tall{height:auto;width:100%;max-width:280px;margin-inline:auto}
   .thumb::before{width:64px;height:64px;margin:-32px}
